@@ -305,7 +305,12 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('/src/sw.js'));
+      window.addEventListener('load', async () => {
+        // A worker registered under another scope cannot control this page, and its activate step deletes every cache but its own.
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.filter((r) => r.scope !== location.origin + '/').map((r) => r.unregister()));
+        navigator.serviceWorker.register('/sw.js');
+      });
     }
   </script>
 

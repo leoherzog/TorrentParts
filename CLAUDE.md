@@ -22,9 +22,10 @@ TorrentParts is a client-side static web application that allows users to inspec
 - `robots.txt`, `sitemap.xml` - Crawler rules and the one-URL sitemap
 - `src/parse.js` - Core application logic and torrent parsing (ES6 modules)
 - `src/style.css` - Custom CSS with normalize.css and Tippy.js theming
-- `src/sw.js` - Service worker for offline caching
+- `sw.js` - Service worker for offline use. It sits at the site root so its scope covers `/`
+- `manifest.webmanifest` - Web app manifest. Chromium needs the 192 px and 512 px icons to offer install
 - `ext/` - External assets (fonts, sample torrent, FontAwesome subset)
-- `img/` - Application icons and branding assets
+- `img/` - Application icons and branding assets. `TorrentParts-Icon-Maskable.png` is the 512 px icon scaled to 87.5% on the background color, so the mark stays inside the maskable safe zone
 
 ### Technology Stack
 - **Vanilla JavaScript** with ES6 modules loaded via CDN
@@ -39,7 +40,7 @@ TorrentParts is a client-side static web application that allows users to inspec
   - `mime-types@3` - File type detection
 - **Font Awesome Pro 7** SVG+JS subset in `ext/fa.min.js`. It is `js/all.min.js` from the "Torrent Parts" Kit, which subsets By Icon, downloaded with `fa kit download --kit-token <token> --unzip --output <dir> web`. A new icon must be added to the Kit and the file downloaded again, or it will not render
 - **Alata** custom font
-- **Service Worker** for offline functionality
+- **Service Worker** and web app manifest for offline use and install
 
 ### Key Components
 
@@ -80,7 +81,21 @@ This is a static web application with no build system or package manager. Develo
 
 3. **Deployment**: 
    - Upload all files to static hosting (currently uses Cloudflare Pages)
-   - **Important**: Update `CACHE_NAME` in `src/sw.js` when deploying changes to ensure users get fresh cached files
+   - No cache version bump is needed for content changes. See Offline Support
+
+## Offline Support
+
+`sw.js` keeps two caches. `torrent-parts-shell-<VERSION>` holds the site's own files, listed in `SHELL`. `torrent-parts-cdn` holds every `cdn.jsdelivr.net` URL found in those files, plus the modules they import, found by following `import` statements.
+
+- **Serving**: Both caches are served cache-first. A navigation to `/` ignores the query string. A navigation that fails on the network gets the cached 404 page.
+- **Updating**: Every page load refetches the shell and the version-range CDN URLs in the background, and writes them only if every fetch succeeds. A deploy therefore reaches a returning visitor on the second load after it, with no version bump.
+- **`VERSION`**: Bump it only when the cache layout changes. Activation deletes every cache except the two current ones.
+- **New files**: A new same-origin file must be added to `SHELL` or it will not load offline. New jsDelivr imports are found automatically.
+- **Install fails as a whole** if any `SHELL` path or any jsDelivr URL written in a shell file does not return 2xx. That includes URLs in comments.
+- **Redirects**: Cloudflare Pages redirects `/index.html` to `/`, so `SHELL` lists `/`. `/404.html` also redirects, and the worker strips the redirect flag before caching it.
+- **Other origins** are not handled by the worker: newTrackon, remote Torrent URLs, WebTorrent trackers, the GitHub button, and the analytics beacon need a connection.
+- **Old scope**: `index.html` unregisters any worker whose scope is not `/` before registering `sw.js`. This removes a registration left at `/src/sw.js`, which the site does not serve.
+- **Local testing**: Python's `http.server` does not reproduce the Pages redirects.
 
 ## Code Patterns
 
