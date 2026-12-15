@@ -331,12 +331,12 @@ function display() {
     getFiles.style.display = 'none';
     if (parsed.files.length < 100) {
       for (let file of parsed.files) {
-        let icon = getFontAwesomeIconForMimetype(mime.lookup(file.name));
+        let icon = getFileIcon(file.name);
         files.appendChild(createFileRow(icon, file.name, file.length));
       }
     } else {
       for (let i = 0; i < 100; i++) {
-        let icon = getFontAwesomeIconForMimetype(mime.lookup(parsed.files[i].name));
+        let icon = getFileIcon(parsed.files[i].name);
         files.appendChild(createFileRow(icon, parsed.files[i].name, parsed.files[i].length));
       }
       files.appendChild(createFileRow('', '...and another ' + (parsed.files.length - 100) + ' more files', ''));
@@ -390,44 +390,32 @@ function createFileRow(icon, name, size) {
   return row;
 }
 
-function getFontAwesomeIconForMimetype(mimetype) {
-  if (!mimetype) return 'file';
-  switch (true) {
-    case mimetype.includes('msword'):
-    case mimetype.includes('wordprocessingml'):
-    case mimetype.includes('opendocument.text'):
-    case mimetype.includes('abiword'):
-      return 'file-word';
-    case mimetype.includes('ms-excel'):
-    case mimetype.includes('spreadsheet'):
-      return 'file-spreadsheet';
-    case mimetype.includes('powerpoint'):
-    case mimetype.includes('presentation'):
-      return 'file-powerpoint';
-    case mimetype.includes('7z-'):
-    case mimetype.includes('iso9660'):
-    case mimetype.includes('zip'):
-    case mimetype.includes('octet-stream'):
-      return 'file-zipper';
-    case mimetype.includes('csv'):
-      return 'file-csv';
-    case mimetype.includes('pdf'):
-      return 'file-pdf';
-    case mimetype.includes('font'):
-      return 'file-contract';
-    case mimetype.includes('text'):
-    case mimetype.includes('subrip'):
-    case mimetype.includes('vtt'):
-      return 'file-lines';
-    case mimetype.includes('audio'):
-      return 'file-audio';
-    case mimetype.includes('image'):
-      return 'file-image';
-    case mimetype.includes('video'):
-      return 'file-video';
-    default:
-      return 'file';
-  }
+// File extensions by icon. Anything not listed falls back to the kind of its MIME type.
+const FILE_ICONS = {
+  'file-zipper': ['zip', '7z', 'rar', 'tar', 'gz', 'tgz', 'bz2', 'tbz2', 'xz', 'txz', 'zst', 'lz', 'lzma', 'cab', 'iso', 'img', 'dmg', 'nrg', 'mdf', 'mds', 'vhd', 'vhdx', 'vmdk', 'qcow2'],
+  'file-music': ['cue', 'm3u', 'm3u8', 'pls'],
+  'file-check': ['md5', 'sha1', 'sha256', 'sha512', 'sfv', 'sig', 'asc', 'gpg', 'par2'],
+  'file-binary': ['exe', 'msi', 'apk', 'deb', 'rpm', 'appimage', 'pkg', 'jar', 'bin', 'dll'],
+  'file-code': ['json', 'xml', 'html', 'htm', 'css', 'js', 'py', 'sh', 'yml', 'yaml', 'toml', 'ini'],
+  'file-word': ['doc', 'docx', 'odt', 'rtf'],
+  'file-spreadsheet': ['xls', 'xlsx', 'ods', 'csv', 'tsv'],
+  'file-powerpoint': ['ppt', 'pptx', 'odp'],
+  'file-lines': ['pdf', 'txt', 'nfo', 'md', 'log', 'epub', 'mobi', 'azw', 'azw3', 'fb2', 'djvu', 'cbz', 'cbr', 'cb7', 'srt', 'vtt', 'ass', 'ssa', 'sub', 'idx', 'sup'],
+};
+const ICON_BY_EXTENSION = new Map(Object.entries(FILE_ICONS).flatMap(([icon, extensions]) => extensions.map((extension) => [extension, icon])));
+const ICON_BY_MIME_KIND = { audio: 'file-audio', video: 'file-video', image: 'file-image', text: 'file-lines' };
+
+/**
+ * Picks the Font Awesome icon for a file in the files list. Every icon it returns must be in the Kit.
+ * @param {string} name The file's name.
+ * @returns {string} An icon name without the `fa-` prefix.
+ */
+function getFileIcon(name) {
+  const extension = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+  if (ICON_BY_EXTENSION.has(extension)) return ICON_BY_EXTENSION.get(extension);
+  if (/^(r\d{2}|\d{3})$/.test(extension)) return 'file-zipper'; // split archive parts such as .r00 and .001
+  if (/^(md5|sha\d*)sums?$/i.test(name)) return 'file-check'; // checksum lists such as SHA256SUMS
+  return ICON_BY_MIME_KIND[(mime.lookup(name) || '').split('/')[0]] || 'file';
 }
 
 function propertyChange(e) {
