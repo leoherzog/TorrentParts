@@ -265,6 +265,7 @@ label[for="torrent"] {
 }
 
 .property > legend {
+  display: block; /* normalize.css makes legends tables, which drop the space between the info button and the label */
   position: absolute;
   top: 8px;
   left: 0;
@@ -304,6 +305,10 @@ label[for="torrent"] {
 
 .info {
   color: var(--grey);
+  background: none;
+  padding: 0;
+  width: auto;
+  cursor: help;
 }
 
 label {

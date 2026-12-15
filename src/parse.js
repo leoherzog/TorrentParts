@@ -4,7 +4,7 @@ import parseTorrent, { toMagnetURI, toTorrentFile, remote as parseTorrentRemote 
 import bytes from 'https://cdn.jsdelivr.net/npm/bytes@3/+esm';
 import mime from 'https://cdn.jsdelivr.net/npm/mime-types@3/+esm';
 import WebTorrent from 'https://cdn.jsdelivr.net/npm/webtorrent@3/dist/webtorrent.min.js';
-import tippy from 'https://cdn.jsdelivr.net/npm/tippy.js@6/+esm';
+import tippy, { hideAll } from 'https://cdn.jsdelivr.net/npm/tippy.js@6/+esm';
 import { Notyf } from 'https://cdn.jsdelivr.net/npm/notyf@3/+esm';
 
 var examples = document.getElementById('examples');
@@ -198,7 +198,19 @@ function start() {
   removeWebseeds.addEventListener('click', () => removeAllRows('urlList'));
   getFiles.addEventListener('click', getFilesFromPeers);
 
-  tippy('[data-tippy-content]', { theme: 'torrent-parts', animation: 'shift-away-subtle' }); // all element-defined tooltips
+  // Tippy links a tooltip to its button only while it shows, so screen readers get the text from a description that is always there.
+  document.querySelectorAll('.info').forEach((info, i) => {
+    const description = document.createElement('span');
+    description.id = 'infoDescription' + i;
+    description.hidden = true;
+    description.textContent = info.dataset.tippyContent;
+    info.after(description);
+    info.setAttribute('aria-describedby', description.id);
+  });
+  tippy('[data-tippy-content]', { theme: 'torrent-parts', animation: 'shift-away-subtle', aria: { content: null } }); // all element-defined tooltips
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hideAll();
+  });
   sourceTooltip.disable();
 
   if (window.location.hash) {
