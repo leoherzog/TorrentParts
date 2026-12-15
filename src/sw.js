@@ -1,4 +1,4 @@
-const CACHE_NAME = 'torrent-parts-v2';
+const CACHE_NAME = 'torrent-parts-v3';
 const ASSETS = [
   '/',
   '/index.html',

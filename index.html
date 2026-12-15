@@ -6,10 +6,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="description" content="Inspect and edit what's in your Torrent file or Magnet link" />
+  <meta name="description" content="Inspect and edit what's in your Torrent file or Magnet link. Change trackers and webseeds, convert between formats, and fetch file lists, all in your browser." />
   <meta name="keywords" content="torrent, webtorrent, magnet, p2p, peer to peer, filesharing, announce, tracker, webseed" />
   <meta name="author" content="Leo Herzog | herzog.tech" />
+  <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#102030" />
+  <link href="https://torrent.parts/" rel="canonical" />
   <link href="/manifest.webmanifest" rel="manifest" />
   <link href="/favicon.ico" rel="icon" />
   <link href="/img/TorrentParts-Icon-1x.png" rel="icon" type="image/png" sizes="128x128" />
@@ -20,11 +22,14 @@
   <link href="/img/TorrentParts-Icon-3x.png" rel="apple-touch-icon" type="image/png" sizes="512x512" />
   <meta name="msapplication-TileColor" content="#102030" />
   <meta name="msapplication-TileImage" content="/img/TorrentParts-Icon-2x.png" />
-  <meta property="og:image" content="/img/TorrentParts-Social.png" />
+  <meta property="og:image" content="https://torrent.parts/img/TorrentParts-Social.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Torrent Parts: Inspect and edit what's in your Torrent file or Magnet link" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Torrent Parts" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://torrent.parts/" />
   <meta property="og:title" content="Torrent Parts" />
   <meta property="og:description" content="Inspect and edit what's in your Torrent file or Magnet link" />
@@ -33,8 +38,62 @@
   <meta name="twitter:title" content="Torrent Parts" />
   <meta name="twitter:description" content="Inspect and edit what's in your Torrent file or Magnet link" />
   <meta name="twitter:image" content="https://torrent.parts/img/TorrentParts-Social.png" />
+  <meta name="twitter:image:alt" content="Torrent Parts: Inspect and edit what's in your Torrent file or Magnet link" />
+  <meta name="fediverse:creator" content="@herzog@mastodon.social" />
 
   <title>Torrent Parts | Inspect and edit what's in your Torrent file or Magnet link</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://torrent.parts/#website",
+        "url": "https://torrent.parts/",
+        "name": "Torrent Parts",
+        "alternateName": "TorrentParts",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://herzog.tech/#person" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://torrent.parts/#app",
+        "url": "https://torrent.parts/",
+        "name": "Torrent Parts",
+        "description": "Inspect and edit what's in your Torrent file or Magnet link. Change trackers and webseeds, convert between formats, and fetch file lists, all in your browser.",
+        "image": "https://torrent.parts/img/TorrentParts-Social.png",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript. Fetching file lists from peers requires WebRTC.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Display metadata of a Torrent file, Magnet URL, or URL to a Torrent file",
+          "Edit title, comment, Tracker URLs, and Webseeds",
+          "Save and convert between Torrent file and Magnet URL",
+          "Generate a shareable link with prefilled info",
+          "Add currently known working trackers from newTrackon",
+          "Fetch files metadata for a Magnet URL via WebTorrent",
+          "Fully client-side, no files leave your computer"
+        ],
+        "license": "https://github.com/leoherzog/TorrentParts/blob/main/LICENSE",
+        "isPartOf": { "@id": "https://torrent.parts/#website" },
+        "author": { "@id": "https://herzog.tech/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://herzog.tech/#person",
+        "name": "Leo Herzog",
+        "url": "https://herzog.tech/",
+        "sameAs": [
+          "https://github.com/leoherzog",
+          "https://mastodon.social/@herzog"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link href="https://cdn.jsdelivr.net/npm/tippy.js@6/dist/tippy.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/tippy.js@6/animations/shift-away-subtle.css" rel="stylesheet" />
