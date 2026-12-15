@@ -2,8 +2,8 @@ import { Buffer } from 'https://cdn.jsdelivr.net/npm/buffer@6/+esm';
 import clipboard from 'https://cdn.jsdelivr.net/npm/clipboard@2/+esm';
 import parseTorrent, { toMagnetURI, toTorrentFile, remote as parseTorrentRemote } from 'https://cdn.jsdelivr.net/npm/parse-torrent@11/+esm';
 import bytes from 'https://cdn.jsdelivr.net/npm/bytes@3/+esm';
-import mime from 'https://cdn.jsdelivr.net/npm/mime-types@2/+esm';
-import WebTorrent from 'https://cdn.jsdelivr.net/npm/webtorrent@2/dist/webtorrent.min.js';
+import mime from 'https://cdn.jsdelivr.net/npm/mime-types@3/+esm';
+import WebTorrent from 'https://cdn.jsdelivr.net/npm/webtorrent@3/dist/webtorrent.min.js';
 import tippy from 'https://cdn.jsdelivr.net/npm/tippy.js@6/+esm';
 import { Notyf } from 'https://cdn.jsdelivr.net/npm/notyf@3/+esm';
 

@@ -30,13 +30,13 @@ TorrentParts is a client-side static web application that allows users to inspec
 - **Vanilla JavaScript** with ES6 modules loaded via CDN
 - **External Dependencies** (all loaded from CDN):
   - `parse-torrent@11` - Core torrent parsing functionality
-  - `webtorrent@2` - P2P torrent client for fetching metadata
+  - `webtorrent@3` - P2P torrent client for fetching metadata
   - `buffer@6` - Node.js Buffer polyfill for browser
   - `clipboard@2` - Clipboard operations
   - `tippy.js@6` - Tooltips and UI hints
   - `notyf@3` - Toast notifications
   - `bytes@3` - Human-readable byte formatting
-  - `mime-types@2` - File type detection
+  - `mime-types@3` - File type detection
 - **FontAwesome** subset for icons
 - **Alata** custom font
 - **Service Worker** for offline functionality
