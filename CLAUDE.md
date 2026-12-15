@@ -25,7 +25,7 @@ TorrentParts is a client-side static web application that allows users to inspec
 - `sw.js` - Service worker for offline use. It sits at the site root so its scope covers `/`
 - `manifest.webmanifest` - Web app manifest. Chromium needs the 192 px and 512 px icons to offer install
 - `ext/` - External assets (fonts, sample torrent, FontAwesome subset)
-- `img/` - Application icons and branding assets. `TorrentParts-Icon-Maskable.png` is the 512 px icon scaled to 87.5% on the background color, so the mark stays inside the maskable safe zone
+- `img/` - Application icons and branding assets. `TorrentParts-Icon-Maskable.png` is the 512 px icon scaled to 87.5% on the background color, so the mark stays inside the maskable safe zone. `TorrentParts-Favicon.svg` is the tab icon and the only vector copy of the mark outside the PSDs, which embed it as a smart object (Font Awesome 5 Pro duotone `magnet`)
 
 ### Technology Stack
 - **Vanilla JavaScript** with ES6 modules loaded via CDN

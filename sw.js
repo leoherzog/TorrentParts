@@ -24,6 +24,7 @@ const SHELL = [
   '/img/TorrentParts-Icon-2x.png',
   '/img/TorrentParts-Icon-3x.png',
   '/img/TorrentParts-Icon-Maskable.png',
+  '/img/TorrentParts-Favicon.svg',
 ];
 
 const CDN_URL = /https:\/\/cdn\.jsdelivr\.net\/[^\s'"()<>]+/g;
