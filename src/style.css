@@ -35,8 +35,7 @@ html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}main{display:b
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/ext/alata-v9-latin-regular.woff2') format('woff2'), 
-       url('/ext/alata-v9-latin-regular.ttf') format('truetype');
+  src: url('/ext/alata-v12-latin-regular.woff2') format('woff2');
 }
 
 

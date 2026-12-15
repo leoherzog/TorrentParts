@@ -4,7 +4,7 @@ const ASSETS = [
   '/index.html',
   '/src/parse.js',
   '/src/style.css',
-  '/ext/alata-v9-latin-regular.woff2',
+  '/ext/alata-v12-latin-regular.woff2',
   '/ext/fa.min.js',
   '/ext/jj2008-06-14.mk4_archive.torrent',
   '/favicon.ico',
