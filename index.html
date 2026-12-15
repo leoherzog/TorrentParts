@@ -109,7 +109,7 @@
 <body>
 
   <header>
-    <h1 id="logo">Torrent<span id="originalSourceIcon"><span class="fad fa-magnet fa-fw" aria-hidden="true"></span></span>Parts</h1>
+    <h1 id="logo">Torrent<span id="originalSourceIcon"><span class="fa-duotone fa-solid fa-magnet" aria-hidden="true"></span></span>Parts</h1>
     <a class="github-button" href="https://github.com/leoherzog/TorrentParts" data-icon="octicon-star" data-show-count="true" aria-label="Star TorrentParts on GitHub">Star</a>
   </header>
 
@@ -123,7 +123,7 @@
 
       <input id="torrent" type="file" accept=".torrent" aria-label="Select Torrent file" />
       <label for="torrent">
-        <span class="fas fa-cloud-upload" aria-hidden="true"></span> Select Torrent File
+        <span class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></span> Select Torrent File
       </label>
 
     </div>
@@ -131,43 +131,43 @@
 
   <section id="examples">
     <div>...or, try some examples!</div>
-    <button id="example1" aria-label="Load Magnet Example"><span class="fal fa-magnet" aria-hidden="true"></span> Magnet URL</button>
-    <button id="example2" aria-label="Load URL to Torrent File Example"><span class="fal fa-link" aria-hidden="true"></span> URL to Torrent File</button>
-    <button id="example3" aria-label="Load Torrent File Example"><span class="fal fa-file-alt" aria-hidden="true"></span> Torrent File</button>
+    <button id="example1" aria-label="Load Magnet Example"><span class="fa-light fa-magnet" aria-hidden="true"></span> Magnet URL</button>
+    <button id="example2" aria-label="Load URL to Torrent File Example"><span class="fa-light fa-link" aria-hidden="true"></span> URL to Torrent File</button>
+    <button id="example3" aria-label="Load Torrent File Example"><span class="fa-light fa-file-lines" aria-hidden="true"></span> Torrent File</button>
   </section>
 
   <main id="properties" style="display:none">
 
     <button id="reset" aria-label="Reset the page">
-      <span class="far fa-times"></span>
+      <span class="fa-regular fa-xmark"></span>
     </button>
     
     <nav id="share">
       <a id="openURLWrapper" target="_blank">
         <button id="openURL" aria-label="Open this Magnet URL in your Torrent client">
-          <span class="fas fa-arrow-up-right-from-square fa-2x"></span>
+          <span class="fa-solid fa-arrow-up-right-from-square fa-2x"></span>
         </button>
       </a>
       <div>
         <button id="copyURL" aria-label="Copy this torrent.parts link to the clipboard">
-          <span class="fas fa-link fa-2x"></span>
+          <span class="fa-solid fa-link fa-2x"></span>
         </button>
       </div>
       <div>
         <button id="copyMagnet" aria-label="Copy this Magnet URL to the clipboard">
-          <span class="fas fa-magnet fa-2x" data-fa-transform="down-1"></span>
+          <span class="fa-solid fa-magnet fa-2x" data-fa-transform="down-1"></span>
         </button>
       </div>
       <div id="downloadTorrentWrapper">
         <button id="downloadTorrent" aria-label="Download this as a Torrent file">
-          <span class="fas fa-file-download fa-2x"></span>
+          <span class="fa-solid fa-file-arrow-down fa-2x"></span>
         </button>
       </div>
     </nav>
 
     <fieldset class="property">
       <legend>
-        <span class="info" data-tippy-content="This is the unique identifier that makes Torrents work. All of the files contained in this Torrent are run through an algorithm that generates a unique string, or &ldquo;hash&rdquo;."><span class="far fa-info-circle"></span></span>
+        <span class="info" data-tippy-content="This is the unique identifier that makes Torrents work. All of the files contained in this Torrent are run through an algorithm that generates a unique string, or &ldquo;hash&rdquo;."><span class="fa-regular fa-circle-info"></span></span>
         Unique Hash
       </legend>
       <div class="labels">
@@ -182,7 +182,7 @@
 
     <fieldset class="property">
       <legend>
-        <span class="info" data-tippy-content="An optional title specified by the creator"><span class="far fa-info-circle"></span></span>
+        <span class="info" data-tippy-content="An optional title specified by the creator"><span class="fa-regular fa-circle-info"></span></span>
         Torrent Name
       </legend>
       <div class="labels">
@@ -197,7 +197,7 @@
 
     <fieldset class="property">
       <legend>
-        <span class="info" data-tippy-content="Data embedded into a Torrent file that says what program created it and when. Not included in Magnet links."><span class="far fa-info-circle"></span></span>
+        <span class="info" data-tippy-content="Data embedded into a Torrent file that says what program created it and when. Not included in Magnet links."><span class="fa-regular fa-circle-info"></span></span>
         Created
       </legend>
       <div class="labels">
@@ -215,7 +215,7 @@
 
     <fieldset class="property">
       <legend>
-        <span class="info" data-tippy-content="An optional description specified by the creator"><span class="far fa-info-circle"></span></span>
+        <span class="info" data-tippy-content="An optional description specified by the creator"><span class="fa-regular fa-circle-info"></span></span>
         Comment
       </legend>
       <div class="labels">
@@ -230,7 +230,7 @@
 
     <fieldset class="property">
       <legend>
-        <span class="info" data-tippy-content="Servers that keep track of other users who are actively downloading this Torrent, called &ldquo;peers&rdquo;. Your client will contact these servers first to find out who else is available to download the files from."><span class="far fa-info-circle"></span></span>
+        <span class="info" data-tippy-content="Servers that keep track of other users who are actively downloading this Torrent, called &ldquo;peers&rdquo;. Your client will contact these servers first to find out who else is available to download the files from."><span class="fa-regular fa-circle-info"></span></span>
         Tracker URLs
       </legend>
       <div class="labels">
@@ -241,7 +241,7 @@
       </div>
       <div class="content">
         <button id="addTracker" data-type="announce">
-          <span class="far fa-plus-circle"></span> Add Tracker
+          <span class="fa-regular fa-circle-plus"></span> Add Tracker
         </button>
         <div id="announce"></div>
       </div>
@@ -249,7 +249,7 @@
 
     <fieldset class="property">
       <legend>
-        <span class="info" data-tippy-content="A list of webservers on the internet that also have a copy of the file(s) in this Torrent, to use in case no peers are available"><span class="far fa-info-circle"></span></span>
+        <span class="info" data-tippy-content="A list of webservers on the internet that also have a copy of the file(s) in this Torrent, to use in case no peers are available"><span class="fa-regular fa-circle-info"></span></span>
         Webseed URLs
       </legend>
       <div class="labels">
@@ -259,7 +259,7 @@
       </div>
       <div class="content">
         <button id="addWebseed" data-type="urlList">
-          <span class="far fa-plus-circle"></span> Add Webseed
+          <span class="fa-regular fa-circle-plus"></span> Add Webseed
         </button>
         <div id="urlList"></div>
       </div>
@@ -267,7 +267,7 @@
 
     <fieldset class="property">
       <legend>
-        <span class="info" data-tippy-content="Torrents take files and split them into equal size pieces to make them easy to share. Piece size is configurable when a Torrent file is made."><span class="far fa-info-circle"></span></span>
+        <span class="info" data-tippy-content="Torrents take files and split them into equal size pieces to make them easy to share. Piece size is configurable when a Torrent file is made."><span class="fa-regular fa-circle-info"></span></span>
         Pieces
       </legend>
       <div class="labels">
@@ -282,7 +282,7 @@
 
     <fieldset class="property">
       <legend>
-        <span class="info" data-tippy-content="The files listed in this Torrent file. Not included in Magnet links."><span class="far fa-info-circle"></span></span>
+        <span class="info" data-tippy-content="The files listed in this Torrent file. Not included in Magnet links."><span class="fa-regular fa-circle-info"></span></span>
         Files
       </legend>
       <div class="labels">

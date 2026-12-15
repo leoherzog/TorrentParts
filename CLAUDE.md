@@ -37,7 +37,7 @@ TorrentParts is a client-side static web application that allows users to inspec
   - `notyf@3` - Toast notifications
   - `bytes@3` - Human-readable byte formatting
   - `mime-types@3` - File type detection
-- **FontAwesome** subset for icons
+- **Font Awesome Pro 7** SVG+JS subset in `ext/fa.min.js`. It is `js/all.min.js` from the "Torrent Parts" Kit, which subsets By Icon, downloaded with `fa kit download --kit-token <token> --unzip --output <dir> web`. A new icon must be added to the Kit and the file downloaded again, or it will not render
 - **Alata** custom font
 - **Service Worker** for offline functionality
 

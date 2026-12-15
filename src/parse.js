@@ -95,7 +95,7 @@ function start() {
     event.preventDefault();
     if (event.key === 'Enter') {
       source = 'magnet';
-      originalSourceIcon.innerHTML = '<span class="fad fa-magnet fa-fw"></span>';
+      originalSourceIcon.innerHTML = '<span class="fa-duotone fa-solid fa-magnet"></span>';
       sourceTooltip.setContent('Currently loaded information sourced from Magnet URL');
       parse(this.value);
     }
@@ -106,7 +106,7 @@ function start() {
     event.preventDefault();
     event.target.files[0].arrayBuffer().then(function (arrayBuffer) {
       source = 'torrent-file';
-      originalSourceIcon.innerHTML = '<span class="fad fa-file-alt fa-fw"></span>';
+      originalSourceIcon.innerHTML = '<span class="fa-duotone fa-solid fa-file-lines"></span>';
       sourceTooltip.setContent('Currently loaded information sourced from Torrent file');
       parse(Buffer.from(arrayBuffer));
     });
@@ -125,7 +125,7 @@ function start() {
     if (!file) return;
     file.arrayBuffer().then(function (arrayBuffer) {
       source = 'torrent-file';
-      originalSourceIcon.innerHTML = '<span class="fad fa-file-alt fa-fw"></span>';
+      originalSourceIcon.innerHTML = '<span class="fa-duotone fa-solid fa-file-lines"></span>';
       sourceTooltip.setContent('Currently loaded information sourced from Torrent file');
       parse(Buffer.from(arrayBuffer));
     });
@@ -136,7 +136,7 @@ function start() {
     event.preventDefault();
     notyf.success('Parsing Ubuntu 26.04 Magnet URL');
     source = 'magnet';
-    originalSourceIcon.innerHTML = '<span class="fad fa-magnet fa-fw"></span>';
+    originalSourceIcon.innerHTML = '<span class="fa-duotone fa-solid fa-magnet"></span>';
     sourceTooltip.setContent('Currently loaded information sourced from Magnet URL');
     parse('magnet:?xt=urn:btih:dafc8c076ca2f3ed376eeae7c76a0d6be2415c45&dn=ubuntu-26.04-desktop-amd64.iso&tr=https%3A%2F%2Ftorrent.ubuntu.com%2Fannounce&tr=https%3A%2F%2Fipv6.torrent.ubuntu.com%2Fannounce');
   });
@@ -145,7 +145,7 @@ function start() {
     event.preventDefault();
     notyf.success('Fetching and Parsing &ldquo;The WIRED CD&rdquo; Torrent File...');
     source = 'remote-torrent-file';
-    originalSourceIcon.innerHTML = '<span class="fad fa-file-alt fa-fw"></span>';
+    originalSourceIcon.innerHTML = '<span class="fa-duotone fa-solid fa-file-lines"></span>';
     sourceTooltip.setContent('Currently loaded information sourced from remotely fetched Torrent file');
     parseRemote('https://webtorrent.io/torrents/wired-cd.torrent');
   });
@@ -156,7 +156,7 @@ function start() {
     let response = await fetch('/ext/jj2008-06-14.mk4_archive.torrent');
     let arrayBuffer = await response.arrayBuffer();
     source = 'torrent-file';
-    originalSourceIcon.innerHTML = '<span class="fad fa-file-alt fa-fw"></span>';
+    originalSourceIcon.innerHTML = '<span class="fa-duotone fa-solid fa-file-lines"></span>';
     sourceTooltip.setContent('Currently loaded information sourced from Torrent file');
     parse(Buffer.from(arrayBuffer));
   });
@@ -203,7 +203,7 @@ function start() {
 
   if (window.location.hash) {
     source = 'shared-url';
-    originalSourceIcon.innerHTML = '<span class="fad fa-link fa-fw"></span>';
+    originalSourceIcon.innerHTML = '<span class="fa-duotone fa-solid fa-link"></span>';
     sourceTooltip.setContent('Currently loaded information sourced from shared torrent.parts link');
     parse(window.location.hash.split('#')[1]);
   }
@@ -245,7 +245,7 @@ async function parseRemote(toLoad) {
       });
     });
     source = 'remote-torrent-file';
-    originalSourceIcon.innerHTML = '<span class="fad fa-file-alt fa-fw"></span>';
+    originalSourceIcon.innerHTML = '<span class="fa-duotone fa-solid fa-file-lines"></span>';
     sourceTooltip.setContent('Currently loaded information sourced from remotely fetched Torrent file');
     display();
   } catch (err) {
@@ -288,7 +288,7 @@ function display() {
       remove.type = 'button';
       remove.className = 'remove';
       remove.dataset.index = i;
-      remove.innerHTML = '<span class="far fa-trash"></span>';
+      remove.innerHTML = '<span class="fa-regular fa-trash"></span>';
       remove.setAttribute('aria-label', 'Remove tracker #' + i);
       remove.addEventListener('click', removeRow);
       row.appendChild(remove);
@@ -316,7 +316,7 @@ function display() {
       remove.type = 'button';
       remove.className = 'remove';
       remove.dataset.index = i;
-      remove.innerHTML = '<span class="far fa-trash"></span>';
+      remove.innerHTML = '<span class="fa-regular fa-trash"></span>';
       remove.setAttribute('aria-label', 'Remove webseed #' + i);
       remove.addEventListener('click', removeRow);
       row.appendChild(remove);
@@ -379,7 +379,7 @@ function display() {
 function createFileRow(icon, name, size) {
   let row = document.createElement('tr');
   let iconcell = document.createElement('td');
-  if (icon) iconcell.innerHTML = '<span class="far fa-' + icon + '"></span>';
+  if (icon) iconcell.innerHTML = '<span class="fa-regular fa-' + icon + '"></span>';
   row.appendChild(iconcell);
   let namecell = document.createElement('td');
   namecell.textContent = name;
@@ -408,7 +408,7 @@ function getFontAwesomeIconForMimetype(mimetype) {
     case mimetype.includes('iso9660'):
     case mimetype.includes('zip'):
     case mimetype.includes('octet-stream'):
-      return 'file-archive';
+      return 'file-zipper';
     case mimetype.includes('csv'):
       return 'file-csv';
     case mimetype.includes('pdf'):
@@ -418,7 +418,7 @@ function getFontAwesomeIconForMimetype(mimetype) {
     case mimetype.includes('text'):
     case mimetype.includes('subrip'):
     case mimetype.includes('vtt'):
-      return 'file-alt';
+      return 'file-lines';
     case mimetype.includes('audio'):
       return 'file-audio';
     case mimetype.includes('image'):
