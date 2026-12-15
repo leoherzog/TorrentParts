@@ -366,6 +366,24 @@ output {
   box-sizing: border-box;
 }
 
+/* The dots are clipped rather than rewritten, so the text never shifts and the live region does not announce each step. */
+.ellipsis::after {
+  content: '...';
+  display: inline-block;
+  animation: ellipsis 1.5s steps(3, jump-none) infinite;
+}
+
+@keyframes ellipsis {
+  from { clip-path: inset(0 66.67% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ellipsis::after {
+    animation: none;
+  }
+}
+
 @media (max-width: 1080px) {
 
   #reset {

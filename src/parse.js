@@ -361,7 +361,7 @@ function display() {
   } else {
     if (client.torrents.length > 0) {
       getFiles.style.display = 'none';
-      files.innerHTML = '<output>Attempting fetching of files from Webtorrent...</output>';
+      files.innerHTML = '<output class="ellipsis">Attempting fetching of files from Webtorrent</output>';
     } else {
       getFiles.style.display = 'block';
       files.innerHTML = '<output>Not included in the URL/File provided</output>';
